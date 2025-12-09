@@ -1,0 +1,38 @@
+[mod_microphone.mic_alsa]
+driver_model = "alsa"
+
+[mod_microphone.mic_alsa.settings]
+device = "hw:1,0"
+sample_rate = 16000
+channels = 1
+sample_format = "s16le"
+period_frames = 480
+buffer_frames = 4096
+
+[mod_microphone.mic_gst]
+driver_model = "gst"
+
+[mod_microphone.mic_gst.settings]
+device = "auto"
+sample_rate = 16000
+channels = 1
+format = "S16LE"
+
+[mod_speaker.spk_alsa]
+driver_model = "alsa"
+
+[mod_speaker.spk_alsa.settings]
+device = "default"
+sample_rate = 48000
+channels = 2
+sample_format = "s16le"
+period_frames = 480
+buffer_frames = 4096
+
+[mod_speaker.spk_gst]
+driver_model = "gst"
+
+[mod_speaker.spk_gst.settings]
+sample_rate = 48000
+channels = 2
+format = "S16LE"

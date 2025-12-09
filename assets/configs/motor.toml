@@ -1,0 +1,73 @@
+# 电机与灵巧手配置示例（左右手臂映射自 Hanmole-SDK/hanmole_v0_1.json）
+
+# 左臂模块（DM，总线 can0）
+[mod_motor.motor_left_arm]
+driver_model = "dm"
+
+[mod_motor.motor_left_arm.settings]
+bus = "can0"
+# 可选：limits.p_max / v_max / t_max / kp_max / kd_max
+
+# 右臂模块（DM，总线 can3）
+[mod_motor.motor_right_arm]
+driver_model = "dm"
+
+[mod_motor.motor_right_arm.settings]
+bus = "can3"
+
+# 灵巧手（示例）
+[mod_hand.o6_left]
+driver_model = "o6_hand"
+
+[mod_hand.o6_left.settings]
+bus = "can0"
+id = 3
+
+# 关节映射：关节名 -> 模块 + CAN ID
+[joints.joint_left_shoulder_inner]
+module = "motor_left_arm"
+can_id = 9
+[joints.joint_left_shoulder_outer]
+module = "motor_left_arm"
+can_id = 10
+[joints.joint_left_upper_arm]
+module = "motor_left_arm"
+can_id = 11
+[joints.joint_left_elbow]
+module = "motor_left_arm"
+can_id = 12
+[joints.joint_left_forearm]
+module = "motor_left_arm"
+can_id = 13
+[joints.joint_left_wrist_upper]
+module = "motor_left_arm"
+can_id = 14
+[joints.joint_left_wrist_lower]
+module = "motor_left_arm"
+can_id = 15
+
+[joints.joint_right_shoulder_inner]
+module = "motor_right_arm"
+can_id = 16
+[joints.joint_right_shoulder_outer]
+module = "motor_right_arm"
+can_id = 17
+[joints.joint_right_upper_arm]
+module = "motor_right_arm"
+can_id = 18
+[joints.joint_right_elbow]
+module = "motor_right_arm"
+can_id = 19
+[joints.joint_right_forearm]
+module = "motor_right_arm"
+can_id = 20
+[joints.joint_right_wrist_upper]
+module = "motor_right_arm"
+can_id = 21
+[joints.joint_right_wrist_lower]
+module = "motor_right_arm"
+can_id = 22
+
+[joints.hand_left_gripper]
+module = "o6_left"
+can_id = 3

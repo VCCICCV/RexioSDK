@@ -1,0 +1,10 @@
+# H30 IMU 配置示例
+[mod_imu.imu_h30]
+driver_model = "h30"
+
+[mod_imu.imu_h30.settings]
+# 固定端口，或留空配合 bus_prefix 自动探测
+port = "/dev/ttyUSB0"
+# bus_prefix = "/dev/ttyUSB"
+baudrate = 460800
+timeout_ms = 20

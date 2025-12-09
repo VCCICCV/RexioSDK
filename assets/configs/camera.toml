@@ -1,0 +1,31 @@
+# V4L2 普通相机示例
+[mod_camera.cam_v4l2]
+driver_model = "v4l2"
+
+[mod_camera.cam_v4l2.settings]
+device = "/dev/video0"
+width = 640
+height = 480
+pixel_format = "YUYV"
+# fps = 30
+
+# GStreamer 相机示例（需要启用 gst 特性）
+[mod_camera.cam_gst]
+driver_model = "gst"
+
+[mod_camera.cam_gst.settings]
+device = "/dev/video0"
+width = 640
+height = 480
+format = "RGB"
+# 自定义 pipeline 可直接写：pipeline = "v4l2src ... ! appsink name=sink"
+
+# RealSense 深度相机示例（需要启用 realsense 特性并安装 librealsense）
+[mod_realsense.rs_d435]
+driver_model = "realsense"
+
+[mod_realsense.rs_d435.settings]
+# serial = "123456789"
+width = 640
+height = 480
+fps = 30
